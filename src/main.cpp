@@ -22,6 +22,16 @@ int main(int argc, char* argv[]) {
         std::cout << "Legal order:";
         for (int idx : order) std::cout << " " << jobs[idx].name;
         std::cout << "\n";
+                auto cp = analyze_critical_path(jobs);
+        std::cout << "Critical path length: " << cp.length_min << " min\n";
+        for (size_t i = 0; i < jobs.size(); ++i) {
+            const auto& t = cp.timing[i];
+            std::cout << "  " << jobs[i].name
+                      << "  start " << t.earliest_start
+                      << "  finish " << t.earliest_finish
+                      << "  slack " << t.slack
+                      << (t.slack == 0 ? "  <-- CRITICAL" : "") << "\n";
+        }
     } catch (const std::exception& e) {
         std::cerr << "Error: " << e.what() << "\n";
         return 1;
