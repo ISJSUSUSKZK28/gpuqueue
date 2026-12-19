@@ -1,0 +1,6 @@
+{
+  "gpus": [
+    { "id": 1, "name": "GPU-0", "memory_gb": 40, "speed": 2.0 },
+    { "id": 2, "name": "GPU-1", "memory_gb": 16, "speed": 1.0 }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "jobs": [
+    { "id": 1, "name": "A", "duration_min": 120, "memory_gb": 10, "deadline_min": -1,  "depends_on": [] },
+    { "id": 2, "name": "B", "duration_min": 300, "memory_gb": 10, "deadline_min": -1,  "depends_on": [1] },
+    { "id": 3, "name": "C", "duration_min": 240, "memory_gb": 10, "deadline_min": -1,  "depends_on": [1] },
+    { "id": 4, "name": "D", "duration_min": 120, "memory_gb": 10, "deadline_min": 540, "depends_on": [2, 3] }
+  ]
+}
