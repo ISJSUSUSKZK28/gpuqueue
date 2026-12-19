@@ -1,3 +1,4 @@
+#include "gpuqueue/simulator.hpp"
 #include "gpuqueue/analyzer.hpp"
 #include <iostream>
 #include <string>
@@ -31,6 +32,18 @@ int main(int argc, char* argv[]) {
                       << "  finish " << t.earliest_finish
                       << "  slack " << t.slack
                       << (t.slack == 0 ? "  <-- CRITICAL" : "") << "\n";
+        }
+         for (Policy p : {Policy::Fifo, Policy::CriticalPath}) {
+            Schedule s = simulate(jobs, gpus, cp, p);
+            std::cout << "\n=== "
+                      << (p == Policy::Fifo ? "FIFO baseline" : "Critical-path scheduler")
+                      << " ===\n";
+            for (const auto& e : s.entries) {
+                std::cout << "  " << jobs[e.job_index].name
+                          << " on " << gpus[e.gpu_index].name
+                          << "   " << e.start_min << " -> " << e.end_min << "\n";
+            }
+            std::cout << "  Makespan: " << s.makespan_min << " min\n";
         }
     } catch (const std::exception& e) {
         std::cerr << "Error: " << e.what() << "\n";
