@@ -1,3 +1,4 @@
+#include "gpuqueue/analyzer.hpp"
 #include <iostream>
 #include <string>
 #include "gpuqueue/loader.hpp"
@@ -17,8 +18,12 @@ int main(int argc, char* argv[]) {
                       << j.duration_min << " min, "
                       << j.depends_on.size() << " prerequisite(s)\n";
         }
+        auto order = topological_order(jobs);
+        std::cout << "Legal order:";
+        for (int idx : order) std::cout << " " << jobs[idx].name;
+        std::cout << "\n";
     } catch (const std::exception& e) {
-        std::cerr << "Loader refused the file: " << e.what() << "\n";
+        std::cerr << "Error: " << e.what() << "\n";
         return 1;
     }
     return 0;
