@@ -2,6 +2,7 @@
 #include <iostream>
 #include <string>
 #include "gpuqueue/analyzer.hpp"
+#include "gpuqueue/exporter.hpp"
 #include "gpuqueue/loader.hpp"
 #include "gpuqueue/metrics.hpp"
 #include "gpuqueue/simulator.hpp"
@@ -58,6 +59,9 @@ int main(int argc, char* argv[]) {
             double gain = 100.0 * (mf.makespan_min - ms.makespan_min) / mf.makespan_min;
             std::cout << "\nSmart scheduler finishes " << gain << "% faster than FIFO.\n";
         }
+
+        write_schedule_json("output/schedule.json", jobs, gpus, cp, fifo, mf, smart, ms);
+        std::cout << "Wrote output/schedule.json\n";
 
         if (verbose) {
             print_schedule("FIFO schedule", jobs, gpus, fifo);

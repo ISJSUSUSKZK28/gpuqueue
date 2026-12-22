@@ -12,6 +12,7 @@ add_executable(gpuqueue
     src/scheduler.cpp
     src/simulator.cpp
     src/metrics.cpp
+    src/exporter.cpp
 )
 
 target_include_directories(gpuqueue PRIVATE include)

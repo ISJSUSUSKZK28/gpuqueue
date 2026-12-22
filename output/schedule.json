@@ -1,0 +1,536 @@
+{
+  "critical_path_min": 840,
+  "fifo": {
+    "entries": [
+      {
+        "critical": true,
+        "deadline_min": -1,
+        "end_min": 30,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Ingest",
+        "job_id": 1,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 0
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 50,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Thumbnails",
+        "job_id": 2,
+        "late": false,
+        "slack_min": 740,
+        "start_min": 30
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 50,
+        "gpu": "GPU-1",
+        "gpu_index": 1,
+        "job": "Daily-report",
+        "job_id": 3,
+        "late": false,
+        "slack_min": 750,
+        "start_min": 30
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 75,
+        "gpu": "GPU-2",
+        "gpu_index": 2,
+        "job": "Embed-small",
+        "job_id": 4,
+        "late": false,
+        "slack_min": 735,
+        "start_min": 30
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 80,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Embed-medium",
+        "job_id": 5,
+        "late": false,
+        "slack_min": 720,
+        "start_min": 50
+      },
+      {
+        "critical": true,
+        "deadline_min": -1,
+        "end_min": 110,
+        "gpu": "GPU-1",
+        "gpu_index": 1,
+        "job": "Clean-A",
+        "job_id": 6,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 50
+      },
+      {
+        "critical": true,
+        "deadline_min": -1,
+        "end_min": 165,
+        "gpu": "GPU-2",
+        "gpu_index": 2,
+        "job": "Clean-B",
+        "job_id": 7,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 75
+      },
+      {
+        "critical": true,
+        "deadline_min": -1,
+        "end_min": 225,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Tokenize",
+        "job_id": 8,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 165
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 285,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "LoRA-1",
+        "job_id": 9,
+        "late": false,
+        "slack_min": 285,
+        "start_min": 225
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 305,
+        "gpu": "GPU-1",
+        "gpu_index": 1,
+        "job": "LoRA-2",
+        "job_id": 10,
+        "late": false,
+        "slack_min": 285,
+        "start_min": 225
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 360,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "LoRA-3",
+        "job_id": 11,
+        "late": false,
+        "slack_min": 240,
+        "start_min": 285
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 330,
+        "gpu": "GPU-2",
+        "gpu_index": 2,
+        "job": "Eval-LoRA-1",
+        "job_id": 13,
+        "late": false,
+        "slack_min": 285,
+        "start_min": 285
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 335,
+        "gpu": "GPU-1",
+        "gpu_index": 1,
+        "job": "Eval-LoRA-2",
+        "job_id": 14,
+        "late": false,
+        "slack_min": 285,
+        "start_min": 305
+      },
+      {
+        "critical": true,
+        "deadline_min": -1,
+        "end_min": 540,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Train-base",
+        "job_id": 12,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 360
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 400,
+        "gpu": "GPU-1",
+        "gpu_index": 1,
+        "job": "Eval-LoRA-3",
+        "job_id": 15,
+        "late": false,
+        "slack_min": 240,
+        "start_min": 360
+      },
+      {
+        "critical": true,
+        "deadline_min": -1,
+        "end_min": 585,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Eval-base",
+        "job_id": 16,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 540
+      },
+      {
+        "critical": true,
+        "deadline_min": -1,
+        "end_min": 625,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Quantize",
+        "job_id": 17,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 585
+      },
+      {
+        "critical": true,
+        "deadline_min": -1,
+        "end_min": 605,
+        "gpu": "GPU-1",
+        "gpu_index": 1,
+        "job": "Compare",
+        "job_id": 18,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 585
+      },
+      {
+        "critical": true,
+        "deadline_min": -1,
+        "end_min": 639,
+        "gpu": "GPU-1",
+        "gpu_index": 1,
+        "job": "Safety-scan",
+        "job_id": 19,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 605
+      },
+      {
+        "critical": true,
+        "deadline_min": 600,
+        "end_min": 659,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Deploy",
+        "job_id": 20,
+        "late": true,
+        "slack_min": 0,
+        "start_min": 639
+      }
+    ],
+    "metrics": {
+      "gpu_utilization_pct": [
+        85.0,
+        43.1,
+        27.3
+      ],
+      "late_jobs": 1,
+      "makespan_min": 659,
+      "total_lateness_min": 59,
+      "utilization_pct": 51.8,
+      "worst_lateness_min": 59
+    }
+  },
+  "gpus": [
+    {
+      "id": 1,
+      "memory_gb": 80,
+      "name": "GPU-0",
+      "speed": 2.0
+    },
+    {
+      "id": 2,
+      "memory_gb": 40,
+      "name": "GPU-1",
+      "speed": 1.5
+    },
+    {
+      "id": 3,
+      "memory_gb": 16,
+      "name": "GPU-2",
+      "speed": 1.0
+    }
+  ],
+  "improvement_pct": 16.1,
+  "smart": {
+    "entries": [
+      {
+        "critical": true,
+        "deadline_min": -1,
+        "end_min": 30,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Ingest",
+        "job_id": 1,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 0
+      },
+      {
+        "critical": true,
+        "deadline_min": -1,
+        "end_min": 75,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Clean-A",
+        "job_id": 6,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 30
+      },
+      {
+        "critical": true,
+        "deadline_min": -1,
+        "end_min": 90,
+        "gpu": "GPU-1",
+        "gpu_index": 1,
+        "job": "Clean-B",
+        "job_id": 7,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 30
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 90,
+        "gpu": "GPU-2",
+        "gpu_index": 2,
+        "job": "Embed-medium",
+        "job_id": 5,
+        "late": false,
+        "slack_min": 720,
+        "start_min": 30
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 98,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Embed-small",
+        "job_id": 4,
+        "late": false,
+        "slack_min": 735,
+        "start_min": 75
+      },
+      {
+        "critical": true,
+        "deadline_min": -1,
+        "end_min": 170,
+        "gpu": "GPU-1",
+        "gpu_index": 1,
+        "job": "Tokenize",
+        "job_id": 8,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 90
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 130,
+        "gpu": "GPU-2",
+        "gpu_index": 2,
+        "job": "Thumbnails",
+        "job_id": 2,
+        "late": false,
+        "slack_min": 740,
+        "start_min": 90
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 113,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Daily-report",
+        "job_id": 3,
+        "late": false,
+        "slack_min": 750,
+        "start_min": 98
+      },
+      {
+        "critical": true,
+        "deadline_min": -1,
+        "end_min": 350,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Train-base",
+        "job_id": 12,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 170
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 270,
+        "gpu": "GPU-1",
+        "gpu_index": 1,
+        "job": "LoRA-3",
+        "job_id": 11,
+        "late": false,
+        "slack_min": 240,
+        "start_min": 170
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 310,
+        "gpu": "GPU-1",
+        "gpu_index": 1,
+        "job": "Eval-LoRA-3",
+        "job_id": 15,
+        "late": false,
+        "slack_min": 240,
+        "start_min": 270
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 390,
+        "gpu": "GPU-1",
+        "gpu_index": 1,
+        "job": "LoRA-1",
+        "job_id": 9,
+        "late": false,
+        "slack_min": 285,
+        "start_min": 310
+      },
+      {
+        "critical": true,
+        "deadline_min": -1,
+        "end_min": 395,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Eval-base",
+        "job_id": 16,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 350
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 470,
+        "gpu": "GPU-1",
+        "gpu_index": 1,
+        "job": "LoRA-2",
+        "job_id": 10,
+        "late": false,
+        "slack_min": 285,
+        "start_min": 390
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 435,
+        "gpu": "GPU-2",
+        "gpu_index": 2,
+        "job": "Eval-LoRA-1",
+        "job_id": 13,
+        "late": false,
+        "slack_min": 285,
+        "start_min": 390
+      },
+      {
+        "critical": true,
+        "deadline_min": -1,
+        "end_min": 435,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Quantize",
+        "job_id": 17,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 395
+      },
+      {
+        "critical": false,
+        "deadline_min": -1,
+        "end_min": 493,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Eval-LoRA-2",
+        "job_id": 14,
+        "late": false,
+        "slack_min": 285,
+        "start_min": 470
+      },
+      {
+        "critical": true,
+        "deadline_min": -1,
+        "end_min": 508,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Compare",
+        "job_id": 18,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 493
+      },
+      {
+        "critical": true,
+        "deadline_min": -1,
+        "end_min": 533,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Safety-scan",
+        "job_id": 19,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 508
+      },
+      {
+        "critical": true,
+        "deadline_min": 600,
+        "end_min": 553,
+        "gpu": "GPU-0",
+        "gpu_index": 0,
+        "job": "Deploy",
+        "job_id": 20,
+        "late": false,
+        "slack_min": 0,
+        "start_min": 533
+      }
+    ],
+    "metrics": {
+      "gpu_utilization_pct": [
+        83.4,
+        79.6,
+        26.2
+      ],
+      "late_jobs": 0,
+      "makespan_min": 553,
+      "total_lateness_min": 0,
+      "utilization_pct": 63.1,
+      "worst_lateness_min": 0
+    }
+  }
+}
