@@ -1,0 +1,24 @@
+{
+  "jobs": [
+    { "id": 1,  "name": "Ingest",       "duration_min": 60,  "memory_gb": 8,  "deadline_min": -1,  "depends_on": [] },
+    { "id": 2,  "name": "Thumbnails",   "duration_min": 40,  "memory_gb": 6,  "deadline_min": -1,  "depends_on": [1] },
+    { "id": 3,  "name": "Daily-report", "duration_min": 30,  "memory_gb": 4,  "deadline_min": -1,  "depends_on": [1] },
+    { "id": 4,  "name": "Embed-small",  "duration_min": 45,  "memory_gb": 10, "deadline_min": -1,  "depends_on": [1] },
+    { "id": 5,  "name": "Embed-medium", "duration_min": 60,  "memory_gb": 12, "deadline_min": -1,  "depends_on": [1] },
+    { "id": 6,  "name": "Clean-A",      "duration_min": 90,  "memory_gb": 10, "deadline_min": -1,  "depends_on": [1] },
+    { "id": 7,  "name": "Clean-B",      "duration_min": 90,  "memory_gb": 10, "deadline_min": -1,  "depends_on": [1] },
+    { "id": 8,  "name": "Tokenize",     "duration_min": 120, "memory_gb": 14, "deadline_min": -1,  "depends_on": [6, 7] },
+    { "id": 9,  "name": "LoRA-1",       "duration_min": 120, "memory_gb": 24, "deadline_min": -1,  "depends_on": [8] },
+    { "id": 10, "name": "LoRA-2",       "duration_min": 120, "memory_gb": 24, "deadline_min": -1,  "depends_on": [8] },
+    { "id": 11, "name": "LoRA-3",       "duration_min": 150, "memory_gb": 24, "deadline_min": -1,  "depends_on": [8] },
+    { "id": 12, "name": "Train-base",   "duration_min": 360, "memory_gb": 60, "deadline_min": -1,  "depends_on": [8] },
+    { "id": 13, "name": "Eval-LoRA-1",  "duration_min": 45,  "memory_gb": 12, "deadline_min": -1,  "depends_on": [9] },
+    { "id": 14, "name": "Eval-LoRA-2",  "duration_min": 45,  "memory_gb": 12, "deadline_min": -1,  "depends_on": [10] },
+    { "id": 15, "name": "Eval-LoRA-3",  "duration_min": 60,  "memory_gb": 12, "deadline_min": -1,  "depends_on": [11] },
+    { "id": 16, "name": "Eval-base",    "duration_min": 90,  "memory_gb": 16, "deadline_min": -1,  "depends_on": [12] },
+    { "id": 17, "name": "Quantize",     "duration_min": 80,  "memory_gb": 30, "deadline_min": -1,  "depends_on": [16] },
+    { "id": 18, "name": "Compare",      "duration_min": 30,  "memory_gb": 4,  "deadline_min": -1,  "depends_on": [13, 14, 15, 16] },
+    { "id": 19, "name": "Safety-scan",  "duration_min": 50,  "memory_gb": 14, "deadline_min": -1,  "depends_on": [18] },
+    { "id": 20, "name": "Deploy",       "duration_min": 40,  "memory_gb": 8,  "deadline_min": 600, "depends_on": [17, 19] }
+  ]
+}
